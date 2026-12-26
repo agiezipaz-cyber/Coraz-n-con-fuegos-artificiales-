@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te amo mucho ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle, #3b092d, #100014 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.heart {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  transform: rotate(-45deg);
+  animation: latido 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 15px #ff1493);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb6e6, #ff1493, #8b005d);
+  box-shadow: 0 0 20px #ff1493, 0 0 50px #ff1493;
+}
+
+.heart::before {
+  top: -90px;
+  left: 0;
+}
+
+.heart::after {
+  left: 90px;
+  top: 0;
+}
+
+.heart {
+  background: linear-gradient(135deg, #ffb6e6, #ff1493, #8b005d);
+}
+
+@keyframes latido {
+  0%, 100% { transform: rotate(-45deg) scale(1); }
+  50% { transform: rotate(-45deg) scale(1.12); }
+}
+
+h1 {
+  margin-top: 100px;
+  color: #fff;
+  font-size: 30px;
+  text-align: center;
+  text-shadow: 0 0 15px #ff1493, 0 0 30px #ff69b4;
+  animation: brillo 2s infinite alternate;
+}
+
+@keyframes brillo {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+.particula {
+  position: absolute;
+  color: #ffb6e6;
+  animation: flotar 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes flotar {
+  from {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  to {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart"></div>
+
+<h1>Te amo mucho ❤️</h1>
+
+<script>
+for (let i = 0; i < 45; i++) {
+  const p = document.createElement("div");
+  p.className = "particula";
+  p.innerHTML = "✦";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.fontSize = (10 + Math.random() * 18) + "px";
+  p.style.animationDuration = (3 + Math.random() * 6) + "s";
+  p.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
